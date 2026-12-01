@@ -27,16 +27,29 @@ section p{font-size:19px;line-height:1.6;color:#e9e2d0}
 /* ---- GATE: gatefold doors in emerald and gold, wax seal rides the right door ---- */
 #cover{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#14532d,#072a17 75%);display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s ease 1.8s,visibility 1s ease 1.8s}
 #cover.open{opacity:0;visibility:hidden;pointer-events:none}
-.gatefold{position:relative;width:min(400px,86vw);aspect-ratio:2/3;margin-top:2vh}
+.gatefold{position:relative;width:min(400px,86vw);aspect-ratio:2/3;margin-top:2vh;perspective:1400px}
 .gate-card{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.65);transform:scale(1.05);transition:transform 2s ease .3s}
 #cover.open .gate-card{transform:scale(1)}
-.gdoor{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,#14532d,#0b3d22);border:3px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform 2s cubic-bezier(.6,0,.3,1);z-index:2}
+.gdoor{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,#175c31,#0b3d22 60%,#072a17);border:3px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform 2.2s cubic-bezier(.22,.8,.3,1);z-index:2;overflow:hidden}
 .gdoor::after{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,39,.55);pointer-events:none}
-.gdoor.left{left:0;border-right:1px solid var(--gold2)}
-.gdoor.right{right:0;border-left:1px solid var(--gold2)}
-#cover.open .gdoor.left{transform:translateX(-104%)}
-#cover.open .gdoor.right{transform:translateX(104%)}
+.gdoor.left{left:0;border-right:1px solid var(--gold2);transform-origin:left center}
+.gdoor.right{right:0;border-left:1px solid var(--gold2);transform-origin:right center}
+#cover.open .gdoor.left{transform:translateX(-104%) rotateY(-26deg)}
+#cover.open .gdoor.right{transform:translateX(104%) rotateY(26deg)}
 .gdoor .env-seal{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c9a227 55%,#8a6d1f);border:2px solid #ffe9a8;box-shadow:0 4px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#3a2c05;z-index:4}
+.door-arch{position:absolute;top:26px;bottom:26px;border:1.5px solid rgba(232,200,90,.85);pointer-events:none}
+.gdoor.left .door-arch{left:26px;right:0;border-right:none;border-radius:120px 0 0 10px}
+.gdoor.right .door-arch{right:26px;left:0;border-left:none;border-radius:0 120px 10px 0}
+.door-flowers{position:absolute;width:64px;height:64px;z-index:3;pointer-events:none}
+.door-flowers.tl{top:2px;left:2px}
+.door-flowers.bl{bottom:2px;left:2px;transform:scaleY(-1)}
+.gdoor.right .door-flowers.tl{left:auto;right:2px;transform:scaleX(-1)}
+.gdoor.right .door-flowers.bl{left:auto;right:2px;transform:scale(-1)}
+.door-flowers svg{animation:swayf 4.5s ease-in-out infinite}
+@keyframes swayf{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.gate-glow{position:absolute;left:50%;top:0;bottom:0;width:0;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,240,180,.9),rgba(255,215,106,.35) 45%,transparent 70%);opacity:0;transition:opacity .6s ease .5s,width 1.8s ease .5s;pointer-events:none;z-index:1}
+#cover.open .gate-glow{opacity:1;width:150%}
+
 #envPetals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .env-petal{position:absolute;animation:envfall 2.2s ease-in forwards}
 @keyframes envfall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(420deg);opacity:.9}}
@@ -116,9 +129,10 @@ body.opened .hero{animation:zoomin 2.2s ease}
 <div id="cover" role="dialog" aria-label="Invitation gate">
   <div id="envPetals" aria-hidden="true"></div>
   <div class="gatefold">
+    <div class="gate-glow"></div>
     <img class="gate-card" src="assets/canva-template-b.jpg" alt="Dua-e-Khair invitation — Noor Fatima and Tayyab">
-    <div class="gdoor left"></div>
-    <div class="gdoor right"><div class="env-seal">N·T</div></div>
+    <div class="gdoor left"><div class="door-arch"></div><div class="door-flowers tl"><svg width="38" height="38" viewBox="0 0 40 40" style="position:absolute;left:0px;top:0px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(0 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(72 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(144 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(216 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg><svg width="26" height="26" viewBox="0 0 40 40" style="position:absolute;left:30px;top:26px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(20 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(92 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(164 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(236 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(308 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg></div><div class="door-flowers bl"><svg width="38" height="38" viewBox="0 0 40 40" style="position:absolute;left:0px;top:0px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(0 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(72 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(144 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(216 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg><svg width="26" height="26" viewBox="0 0 40 40" style="position:absolute;left:30px;top:26px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(20 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(92 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(164 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(236 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(308 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg></div></div>
+    <div class="gdoor right"><div class="door-arch"></div><div class="door-flowers tl"><svg width="38" height="38" viewBox="0 0 40 40" style="position:absolute;left:0px;top:0px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(0 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(72 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(144 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(216 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg><svg width="26" height="26" viewBox="0 0 40 40" style="position:absolute;left:30px;top:26px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(20 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(92 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(164 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(236 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(308 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg></div><div class="door-flowers bl"><svg width="38" height="38" viewBox="0 0 40 40" style="position:absolute;left:0px;top:0px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(0 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(72 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(144 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(216 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffffff" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg><svg width="26" height="26" viewBox="0 0 40 40" style="position:absolute;left:30px;top:26px" aria-hidden="true"><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(20 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(92 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(164 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(236 20 20)"/><path d="M20 5 C27 12 27 21 20 25 C13 21 13 12 20 5 Z" fill="#ffd76a" transform="rotate(308 20 20)"/><circle cx="20" cy="20" r="3.5" fill="#e8c85a"/></svg></div><div class="env-seal">N·T</div></div>
   </div>
   <div class="cover-text">
     <p data-en="You are invited" data-ur="آپ کو دعوت ہے">You are invited</p>
@@ -144,7 +158,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
     <div style="color:#c9a227;font-size:15px;letter-spacing:.4em;margin:8px 0">✦ &nbsp; ❋ &nbsp; ✦</div>
     <p class="teaser" data-en="You are invited by Muhammad Suhail and Family to..." data-ur="محمد سہیل اور اہلِ خانہ کی جانب سے آپ کو دعوت ہے...">You are invited by Muhammad Suhail and Family to...</p>
     <div style="color:#c9a227;font-size:15px;letter-spacing:.4em;margin:14px 0">❋ &nbsp; ✦ &nbsp; ❋</div>
-    <p style="font-size:18px;color:#ffd9a0;letter-spacing:.12em" data-en="Scroll down for the surprise" data-ur="سرپرائز کے لیے نیچے دیکھیں">Scroll down for the surprise</p>
     <p class="scroll-hint" data-en="Scroll for a surprise ↓" data-ur="سرپرائز کے لیے نیچے دیکھیں ↓">Scroll for a surprise ↓</p>
   </div>
 </header>
