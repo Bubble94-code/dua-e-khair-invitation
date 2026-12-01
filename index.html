@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noor Fatima &amp; Tayyab — Dua-e-Khair | 5 December 2026</title>
-<meta name="description" content="Dua-e-Khair of Noor Fatima & Tayyab, Saturday 5 December 2026 at 1:00 PM, Bismillah House, Gulberg #3, Peshawar.">
+<meta name="description" content="You are invited by Muhammad Suhail and family for the Dua-e-Khair of Noor Fatima & Tayyab, Saturday 5 December 2026 at 1:00 PM, Bismillah House, Gulberg #3, Peshawar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 <style>
@@ -14,60 +14,88 @@ body{font-family:'Cormorant Garamond',Georgia,serif;background:#fdf6f0;color:#3d
 img{display:block;max-width:100%}
 button,a{font-family:inherit}
 a{color:inherit}
+/* ---------- Real photo petals floating (never block taps) ---------- */
 #petals{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
-.petal{position:absolute;top:-40px;border-radius:60% 40% 60% 40%;opacity:.85;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(-40px) rotate(0deg)}100%{transform:translateY(110vh) rotate(320deg)}}
-.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd76a;box-shadow:0 0 10px 2px rgba(255,215,106,.9);animation:twinkle 2.2s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
-#cover{position:fixed;inset:0;z-index:50;background:#0b1f18;transition:opacity .9s ease,visibility .9s}
+.real-petal{position:absolute;background-image:url("assets/media-generation-real-rose-petals-0-830a414b-d2a8-4370-a9a6-08c19ec553c7.webp");background-size:340px;background-position:32% 38%;border-radius:50% 45% 55% 48%;opacity:.95;animation:fall linear infinite;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0deg)}100%{transform:translateY(110vh) rotate(340deg)}}
+/* ---------- GATE: two doors that open, shine pours out, zoom in ---------- */
+#cover{position:fixed;inset:0;z-index:50;overflow:hidden;background:#0b1f18;transition:opacity 1s ease .7s,visibility 1s ease .7s}
 #cover.open{opacity:0;visibility:hidden;pointer-events:none}
-#cover img{width:100%;height:100%;object-fit:cover}
-#cover .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,rgba(255,215,106,.5) 50%,rgba(255,255,255,.35) 52%,transparent 70%);background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-40% 0}}
-#cover .cover-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:9vh;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background-image:url("assets/media-generation-emerald-doors-0-cb27fa9a-dc1d-4f92-961d-2ca4da78da0e.webp");background-size:200% 100%;transition:transform 1.4s cubic-bezier(.6,0,.3,1)}
+.door.left{left:0;background-position:left center}
+.door.right{right:0;background-position:right center}
+#cover.open .door.left{transform:translateX(-102%) rotateY(28deg)}
+#cover.open .door.right{transform:translateX(102%) rotateY(-28deg)}
+#beam{position:absolute;left:50%;top:0;bottom:0;width:0;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,240,180,.95),rgba(255,215,106,.55) 45%,transparent 75%);opacity:0;transition:opacity .5s ease,width 1.2s ease;pointer-events:none}
+#cover.open #beam{opacity:1;width:120%}
+#cover .cover-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:9vh;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%);transition:opacity .5s}
+#cover.open .cover-text{opacity:0}
 #cover .cover-text p{color:#ffd9e8;letter-spacing:.35em;font-size:12px;text-transform:uppercase;margin-bottom:10px}
 #cover .cover-text h1{color:#fff;font-family:'Playfair Display',serif;font-size:30px;font-weight:500}
-#openBtn{margin-top:22px;background:linear-gradient(135deg,#e75480,#c9a227);color:#fff;border:none;border-radius:999px;padding:15px 34px;font-size:16px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-height:52px;box-shadow:0 6px 24px rgba(231,84,128,.5);animation:pulse 2s ease-in-out infinite}
+#openBtn{margin-top:22px;background:#b03060;color:#fff;border:none;border-radius:999px;padding:15px 34px;font-size:16px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-height:52px;box-shadow:0 6px 24px rgba(0,0,0,.45);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(253,246,240,.92);backdrop-filter:blur(6px);border-bottom:1px solid #f3d3de}
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(253,246,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid #f3d3de}
 .topbar .brand{font-family:'Playfair Display',serif;letter-spacing:.12em;font-size:15px;color:#b03060}
 .lang button{background:none;border:1px solid #b03060;color:#b03060;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
 .lang button.active{background:#b03060;color:#fff}
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 20px 8vh;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(253,246,240,0) 30%,rgba(253,246,240,.45) 62%,rgba(253,246,240,.92) 88%,#fdf6f0)}
-.hero-inner{position:relative;z-index:2;padding-top:58vh}
+/* ---------- Hero zooms in after the gate ---------- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 20px 7vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.18);transition:transform 2.2s ease}
+body.opened .hero-bg{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(253,246,240,0) 30%,rgba(253,246,240,.45) 62%,rgba(253,246,240,.94) 88%,#fdf6f0)}
+.hero-inner{position:relative;z-index:2;padding-top:52vh}
 .bismillah{font-family:'Noto Nastaliq Urdu',serif;font-size:26px;color:#b03060;line-height:2}
-.kicker{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:#c25a7e;margin:14px 0 8px}
-h1.names{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(38px,9vw,64px);line-height:1.05;background:linear-gradient(120deg,#123f26 20%,#b03060 45%,#c9a227 70%,#b03060 90%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shimmer 6s linear infinite}
-@keyframes shimmer{to{background-position:200% center}}
-h1.names span{display:block;font-family:'Great Vibes',cursive;font-size:.62em;font-weight:400;color:#e75480;margin:8px 0;-webkit-text-fill-color:#e75480}
+.invite-line{font-family:'Great Vibes',cursive;font-size:30px;color:#b03060;margin-top:10px}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#c25a7e;margin:12px 0 8px}
+h1.names{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(38px,9vw,64px);line-height:1.05;color:#123f26}
+h1.names span{display:block;font-family:'Great Vibes',cursive;font-size:.62em;font-weight:400;color:#e75480;margin:8px 0}
 .hero .date{margin-top:16px;font-size:20px;letter-spacing:.14em;color:#7a2b4a;font-weight:600}
 .hero .venue{font-size:18px;color:#8a5a6b;margin-top:6px}
 .scroll-hint{margin-top:24px;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#c25a7e;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-section{padding:48px 20px;max-width:640px;margin:0 auto}
+/* ---------- Scroll sections ---------- */
+section{padding:52px 20px;max-width:640px;margin:0 auto}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 section h2{font-family:'Playfair Display',serif;font-size:27px;color:#b03060;margin-bottom:10px}
 section p{font-size:19px;line-height:1.6;color:#5c3a48}
-.gold-line{width:64px;height:3px;background:linear-gradient(90deg,#e75480,#c9a227,#e75480);margin:14px auto;border-radius:3px}
+.gold-line{width:64px;height:3px;background:#c9a227;margin:14px auto;border-radius:3px}
+.rings-img{border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin:0 auto 18px;max-width:520px}
 #countdown{display:flex;justify-content:center;gap:12px;margin-top:20px}
 #countdown div{background:#fff;border:1px solid #f3d3de;border-radius:14px;padding:14px 10px;min-width:70px;box-shadow:0 4px 14px rgba(179,48,96,.12)}
 #countdown b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:#b03060}
 #countdown span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c25a7e}
-.venue-card{background:#fff;border:1px solid #f3d3de;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(179,48,96,.14);text-align:left}
+/* ---------- Scratch heart ---------- */
+#heartWrap{position:relative;max-width:480px;margin:18px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(179,48,96,.25);touch-action:none}
+#heartNames{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff8f2;padding:20px}
+#heartNames .small{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:#c25a7e}
+#heartNames h3{font-family:'Playfair Display',serif;font-size:34px;color:#123f26;line-height:1.2;margin-top:8px}
+#heartNames h3 em{font-family:'Great Vibes',cursive;font-weight:400;color:#e75480;font-size:1.1em}
+#heartNames p{font-size:17px;color:#5c3a48;margin-top:8px}
+#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#heartWrap.burst{animation:heartburst .9s ease forwards}
+@keyframes heartburst{0%{transform:scale(1);opacity:1}60%{transform:scale(1.35);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.scratch-hint{margin-top:14px;font-size:15px;color:#c25a7e;letter-spacing:.08em}
+/* ---------- Flower blast ---------- */
+#blast{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+.blast-petal{position:absolute;background-image:url("assets/media-generation-real-rose-petals-0-830a414b-d2a8-4370-a9a6-08c19ec553c7.webp");background-size:300px;border-radius:50% 45% 55% 48%;animation:blastfly 1.6s ease-out forwards}
+@keyframes blastfly{0%{transform:translate(0,0) rotate(0deg) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(1.1);opacity:0}}
+/* ---------- Venue: always visible, no hidden reveal ---------- */
+.venue-card{background:#fff;border:2px solid #f3d3de;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(179,48,96,.14);text-align:left}
 .venue-card img{width:100%;height:220px;object-fit:cover}
 .venue-card .body{padding:20px}
-.venue-card h3{font-family:'Playfair Display',serif;font-size:22px;color:#b03060}
+.venue-card h3{font-family:'Playfair Display',serif;font-size:24px;color:#b03060}
 .venue-card p{font-size:18px;margin-top:6px;color:#5c3a48}
-.btn{display:inline-block;background:#b03060;color:#fff;text-decoration:none;border:none;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer;min-height:52px;line-height:1.2;margin:6px 4px 0;transition:transform .2s ease,box-shadow .2s ease}
-.btn:active{transform:scale(.97)}
-.btn.gold{background:linear-gradient(135deg,#e75480,#c9a227);color:#fff}
-.btn.outline{background:#fff;color:#b03060;border:1.5px solid #b03060}
-.btn.whatsapp{background:#25d366;color:#fff;font-weight:700}
+.venue-card .detail{font-size:19px;font-weight:600;color:#123f26}
 .map-wrap{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid #f3d3de}
 .map-wrap iframe{width:100%;height:280px;border:0;display:block}
+.btn{display:inline-block;background:#14532d;color:#fff;text-decoration:none;border:none;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer;min-height:52px;line-height:1.2;margin:6px 4px 0;transition:transform .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.rose{background:#b03060}
+.btn.outline{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.btn.whatsapp{background:#25d366;color:#fff;font-weight:700}
+/* ---------- RSVP ---------- */
 .rsvp-card{background:#fff;border:1px solid #f3d3de;border-radius:18px;padding:24px 20px;box-shadow:0 8px 28px rgba(179,48,96,.14)}
 .rsvp-card label{display:block;text-align:left;font-size:15px;letter-spacing:.08em;color:#8a5a6b;margin:14px 0 6px}
 .rsvp-card input[type=text]{width:100%;padding:14px 16px;font-size:17px;font-family:inherit;border:1.5px solid #e8b7c8;border-radius:12px;background:#fffafa}
@@ -78,24 +106,35 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
 .stepper button{width:52px;height:52px;border-radius:50%;border:1.5px solid #b03060;background:#fff;color:#b03060;font-size:26px;cursor:pointer}
 .stepper b{font-family:'Playfair Display',serif;font-size:28px;min-width:40px;color:#b03060}
 #rsvpBtn{width:100%;font-size:17px;margin-top:18px}
-.footer-garden{position:relative;min-height:300px;display:flex;align-items:flex-end;justify-content:center;padding:30px 20px 40px}
-.footer-garden img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.footer-garden p{position:relative;z-index:2;color:#fff;font-family:'Playfair Display',serif;font-size:20px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+/* ---------- Final Dua page ---------- */
+.dua-page{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 22px;background:#0b1f18;color:#f3e9c8;overflow:hidden}
+.dua-page img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.dua-page .inner{position:relative;z-index:2;max-width:560px}
+.dua-page .bismillah{color:#ffd76a}
+.dua-page h2{font-family:'Playfair Display',serif;font-size:28px;color:#ffd9e8;margin:14px 0}
+.dua-arabic{font-family:'Noto Nastaliq Urdu',serif;font-size:22px;line-height:2.4;color:#fff;margin:18px 0}
+.dua-page p{font-size:19px;line-height:1.75;color:#f3e9c8}
+.dua-page .names-end{font-family:'Great Vibes',cursive;font-size:30px;color:#ffd76a;margin-top:22px}
 .urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}
 [dir="rtl"] .venue-card,[dir="rtl"] .rsvp-card label{text-align:right}
 </style>
 </head>
 <body>
 <div id="petals" aria-hidden="true"></div>
-<div id="cover" role="dialog" aria-label="Invitation cover">
-  <img src="assets/media-generation-emerald-doors-0-cb27fa9a-dc1d-4f92-961d-2ca4da78da0e.webp" alt="Emerald green invitation doors with gold scrollwork">
-  <div class="shine"></div>
+<div id="blast" aria-hidden="true"></div>
+
+<!-- GATE -->
+<div id="cover" role="dialog" aria-label="Invitation gate">
+  <div class="door left"></div>
+  <div class="door right"></div>
+  <div id="beam"></div>
   <div class="cover-text">
     <p data-en="You are invited" data-ur="آپ کو دعوت ہے">You are invited</p>
     <h1>Noor Fatima &amp; Tayyab</h1>
     <button id="openBtn" type="button">Tap to Open</button>
   </div>
 </div>
+
 <div class="topbar">
   <div class="brand">N &amp; T · 05 · 12 · 2026</div>
   <div class="lang">
@@ -103,18 +142,24 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
     <button type="button" id="langUr">اردو</button>
   </div>
 </div>
+
+<!-- INVITATION -->
 <header class="hero">
   <img class="hero-bg" src="assets/media-generation-sabz-bagh-hero-0-93594db7-c855-4118-ba84-1b0629482bd7.webp" alt="Emerald drapes, silver chandelier, white jasmine garlands and candles">
   <div class="hero-inner">
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="invite-line" data-en="You are invited by Muhammad Suhail and family" data-ur="محمد سہیل اور اہلِ خانہ کی جانب سے آپ کو دعوت ہے">You are invited by Muhammad Suhail and family</p>
     <p class="kicker" data-en="Kindly join us for the" data-ur="آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی">Kindly join us for the</p>
-    <h1 class="names">NOOR FATIMA <span>&amp;</span> TAYYAB</h1>
+    <h1 class="names">DUA-E-KHAIR</h1>
     <p class="date" data-en="SATURDAY · 5 DECEMBER 2026 · 1:00 PM" data-ur="ہفتہ · 5 دسمبر 2026 · دوپہر 1 بجے">SATURDAY · 5 DECEMBER 2026 · 1:00 PM</p>
     <p class="venue" data-en="Bismillah House, Gulberg #3, Peshawar" data-ur="بسم اللہ ہاؤس، گلبرگ نمبر 3، پشاور">Bismillah House, Gulberg #3, Peshawar</p>
-    <p class="scroll-hint" data-en="Scroll for details ↓" data-ur="تفصیلات کے لیے نیچے دیکھیں ↓">Scroll for details ↓</p>
+    <p class="scroll-hint" data-en="Scroll for a surprise ↓" data-ur="سرپرائز کے لیے نیچے دیکھیں ↓">Scroll for a surprise ↓</p>
   </div>
 </header>
+
+<!-- ENGAGEMENT / COUNTDOWN -->
 <section class="reveal">
+  <img class="rings-img" src="assets/media-generation-engagement-rings-roses-0-25ee7005-7f5d-49f5-a5c4-c329084fa7af.webp" alt="Gold rings on rose petals beside a candle and jasmine">
   <h2 data-en="Counting down to the day" data-ur="دن کی گنتی">Counting down to the day</h2>
   <div class="gold-line"></div>
   <div id="countdown">
@@ -125,25 +170,46 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
   </div>
   <p style="margin-top:18px" data-en="Your presence and prayers will be greatly appreciated." data-ur="آپ کی شرکت اور دعائیں ہمارے لیے باعثِ سعادت ہوں گی۔">Your presence and prayers will be greatly appreciated.</p>
 </section>
-<section class="reveal">
-  <h2 data-en="Venue" data-ur="مقام">Venue</h2>
+
+<!-- SCRATCH HEART -->
+<section class="reveal" id="heartSection">
+  <h2 data-en="Scratch the heart" data-ur="دل کو کھرچیں">Scratch the heart</h2>
+  <div class="gold-line"></div>
+  <p data-en="Someone special is waiting inside. Scratch the roses with your finger to reveal the couple." data-ur="اندر کوئی خاص انتظار کر رہا ہے۔ جوڑے کے نام دیکھنے کے لیے انگلی سے گلابوں کو کھرچیں۔">Someone special is waiting inside. Scratch the roses with your finger to reveal the couple.</p>
+  <div id="heartWrap">
+    <div id="heartNames">
+      <div class="small">Dua-e-Khair of</div>
+      <h3>NOOR FATIMA<br><em>&amp;</em><br>TAYYAB</h3>
+      <p>5 December 2026 · Bismillah House, Peshawar</p>
+    </div>
+    <canvas id="scratch" width="480" height="360"></canvas>
+  </div>
+  <p class="scratch-hint" id="scratchHint">✦ Scratch here ✦</p>
+</section>
+
+<!-- LOCATION & DETAILS — always visible -->
+<section id="venueSection">
+  <h2 data-en="Venue &amp; Details" data-ur="مقام اور تفصیلات">Venue &amp; Details</h2>
   <div class="gold-line"></div>
   <div class="venue-card">
     <img src="assets/media-generation-floral-garden-0-bf02c009-32e2-41f0-8f2a-a326e8971fb2.webp" alt="Rose garden at golden hour">
     <div class="body">
       <h3>Bismillah House</h3>
+      <p class="detail">Saturday, 5 December 2026 · 1:00 PM</p>
       <p>Gulberg #3, Peshawar</p>
-      <p>Saturday, 5 December 2026 · 1:00 PM</p>
+      <p>Dua-e-Khair of Noor Fatima &amp; Tayyab<br>Hosted by Muhammad Suhail and family</p>
       <div class="map-wrap">
-        <iframe title="Map — Bismillah House" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=33.984036,71.532865&z=16&output=embed"></iframe>
+        <iframe title="Map — Bismillah House, Gulberg #3, Peshawar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=71.512865%2C33.974036%2C71.552865%2C33.994036&amp;layer=mapnik&amp;marker=33.984036%2C71.532865"></iframe>
       </div>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.984036,71.532865">Get Directions</a>
-      <a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=33.984036,71.532865">Open in Maps</a>
-      <button class="btn gold" type="button" id="copyBtn">Copy Address</button>
+      <a class="btn rose" href="https://www.google.com/maps/search/?api=1&amp;query=33.984036,71.532865">Open in Maps</a>
+      <button class="btn outline" type="button" id="copyBtn">Copy Address</button>
       <a class="btn outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dua-e-Khair+of+Noor+Fatima+%26+Tayyab&amp;dates=20261205T080000Z/20261205T110000Z&amp;details=Bismillah+House,+Gulberg+%233,+Peshawar.+Map:+https://maps.google.com/?q=33.984036,71.532865&amp;location=Bismillah+House,+Gulberg+%233,+Peshawar">Add to Calendar</a>
     </div>
   </div>
 </section>
+
+<!-- RSVP -->
 <section class="reveal">
   <h2 data-en="Will you join us?" data-ur="کیا آپ شرکت کریں گے؟">Will you join us?</h2>
   <div class="gold-line"></div>
@@ -165,47 +231,58 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
     <p style="font-size:15px;margin-top:12px" data-en="Your confirmation goes straight to the family on WhatsApp." data-ur="آپ کی تصدیق واٹس ایپ پر براہِ راست خاندان تک پہنچے گی۔">Your confirmation goes straight to the family on WhatsApp.</p>
   </div>
 </section>
-<footer class="footer-garden">
-  <img src="assets/media-generation-floral-garden-0-bf02c009-32e2-41f0-8f2a-a326e8971fb2.webp" alt="Rose garden">
-  <p>Noor Fatima &amp; Tayyab · 5 December 2026</p>
+
+<!-- FINAL DUA PAGE -->
+<footer class="dua-page">
+  <img class="bg" src="assets/media-generation-engagement-rings-roses-0-25ee7005-7f5d-49f5-a5c4-c329084fa7af.webp" alt="">
+  <div class="inner">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h2>A Dua for the Couple — and for You</h2>
+    <div class="dua-arabic">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+    <p><i>"May Allah bless you both, bless upon you both, and bring you together in goodness."</i></p>
+    <p style="margin-top:16px">May Allah fill Noor Fatima and Tayyab's new journey with love that grows softer with time, with patience in every test, and with a home full of laughter, rizq and peace. May He bless every guest who reads this with the same — a heart at ease, a family held close, and prayers that are answered in the best of ways. Ameen.</p>
+    <p style="margin-top:16px">Thank you for being part of this day. Your presence is the gift, and your duas are the blessing.</p>
+    <div class="names-end">Noor Fatima &amp; Tayyab · 5 December 2026</div>
+    <p style="margin-top:10px;font-size:16px;color:#ffd9e8">With love, Muhammad Suhail and family</p>
+  </div>
 </footer>
+
 <script>
 (function(){
+  // Real photo petals drifting, tied to scroll speed
   var layer=document.getElementById('petals');
-  var colours=['#f7a8c4','#f9c5d5','#ffd9e8','#e75480','#ffb3cd'];
-  for(var i=0;i<16;i++){
-    var p=document.createElement('span');p.className='petal';
-    var s=10+Math.random()*14;p.style.width=s+'px';p.style.height=s*0.75+'px';
-    p.style.left=(Math.random()*100)+'vw';p.style.background=colours[i%colours.length];
-    p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*14)+'s';
+  var positions=['8% 12%','32% 38%','58% 22%','78% 55%','18% 72%','48% 85%','88% 30%','65% 68%'];
+  for(var i=0;i<14;i++){
+    var p=document.createElement('span');p.className='real-petal';
+    var s=16+Math.random()*22;p.style.width=s+'px';p.style.height=s*0.8+'px';
+    p.style.left=(Math.random()*96)+'vw';
+    p.style.backgroundPosition=positions[i%positions.length];
+    p.style.animationDuration=(10+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*16)+'s';
     layer.appendChild(p);
   }
-  for(var j=0;j<12;j++){
-    var sp=document.createElement('span');sp.className='spark';
-    sp.style.left=(Math.random()*100)+'vw';sp.style.top=(Math.random()*100)+'vh';
-    sp.style.animationDelay=(Math.random()*2.2)+'s';layer.appendChild(sp);
-  }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   var heroBg=document.querySelector('.hero-bg');
   window.addEventListener('scroll',function(){
-    var y=window.scrollY; if(y<window.innerHeight && heroBg){heroBg.style.transform='translateY('+(y*0.25)+'px)';}
+    var y=window.scrollY; if(y<window.innerHeight && heroBg){heroBg.style.transform='translateY('+(y*0.22)+'px) scale('+(document.body.classList.contains('opened')?1:1.18)+')';}
   },{passive:true});
+
+  // Scroll reveal (with fallback so nothing stays hidden)
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},4000);
+
+  // Gate: doors part, shine pours out, hero zooms in
   var cover=document.getElementById('cover');
-  function burst(){
-    for(var k=0;k<24;k++){
-      var s=document.createElement('span');s.className='spark';
-      s.style.left=(20+Math.random()*60)+'vw';s.style.top=(20+Math.random()*50)+'vh';
-      s.style.animationDuration='1.4s';layer.appendChild(s);
-      setTimeout(function(el){el.remove();},1600,s);
-    }
+  function openCover(){
+    if(cover.classList.contains('open'))return;
+    cover.classList.add('open');document.body.classList.add('opened');
+    setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'});},600);
   }
-  function openCover(){cover.classList.add('open');burst();}
   document.getElementById('openBtn').addEventListener('click',openCover);
   document.getElementById('openBtn').addEventListener('touchend',function(e){e.preventDefault();openCover();},{passive:false});
-  cover.addEventListener('click',function(e){if(e.target===cover)openCover();});
+
+  // Countdown to 5 Dec 2026, 1:00 PM PKT (08:00 UTC)
   var target=new Date('2026-12-05T08:00:00Z').getTime();
   function tick(){
     var d=target-Date.now(); if(d<0)d=0;
@@ -215,6 +292,8 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
     document.getElementById('cdS').textContent=Math.floor(d/1000)%60;
   }
   tick(); setInterval(tick,1000);
+
+  // Language toggle
   var enBtn=document.getElementById('langEn'), urBtn=document.getElementById('langUr');
   function setLang(ur){
     document.querySelectorAll('[data-en]').forEach(function(el){
@@ -226,6 +305,79 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
   }
   enBtn.addEventListener('click',function(){setLang(false);});
   urBtn.addEventListener('click',function(){setLang(true);});
+
+  // Scratch heart: rose photo on canvas, scratch to reveal names
+  var canvas=document.getElementById('scratch'), ctx=canvas.getContext('2d');
+  var heartImg=new Image();
+  heartImg.src='assets/media-generation-rose-heart-0-cd037b69-8495-4263-ba44-9afa1aa2b114.webp';
+  var scratched=false, burstDone=false;
+  function paintHeart(){
+    var w=canvas.width,h=canvas.height;
+    var iw=heartImg.width,ih=heartImg.height,scale=Math.max(w/iw,h/ih);
+    var dw=iw*scale,dh=ih*scale;
+    ctx.drawImage(heartImg,(w-dw)/2,(h-dh)/2,dw,dh);
+    ctx.fillStyle='rgba(176,48,96,.18)';ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#fff';ctx.font='bold 22px Georgia';ctx.textAlign='center';
+    ctx.fillText('✦ Scratch me ✦',w/2,h/2);
+  }
+  heartImg.onload=paintHeart;
+  function pos(e){
+    var r=canvas.getBoundingClientRect();
+    var t=e.touches?e.touches[0]:e;
+    return {x:(t.clientX-r.left)*(canvas.width/r.width), y:(t.clientY-r.top)*(canvas.height/r.height)};
+  }
+  var drawing=false;
+  function erase(e){
+    if(!drawing)return; e.preventDefault();
+    var p=pos(e); ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath();ctx.arc(p.x,p.y,34,0,Math.PI*2);ctx.fill();
+    checkCleared();
+  }
+  function checkCleared(){
+    var data=ctx.getImageData(0,0,canvas.width,canvas.height).data, clear=0;
+    for(var i=3;i<data.length;i+=400){if(data[i]===0)clear++;}
+    if(clear/ (data.length/400) > 0.45 && !scratched){
+      scratched=true; canvas.style.transition='opacity .8s';canvas.style.opacity='0';
+      document.getElementById('scratchHint').textContent='Noor Fatima & Tayyab — revealed with love';
+      setTimeout(function(){canvas.style.display='none';},900);
+    }
+  }
+  canvas.addEventListener('mousedown',function(){drawing=true;});
+  canvas.addEventListener('mousemove',erase);
+  window.addEventListener('mouseup',function(){drawing=false;});
+  canvas.addEventListener('touchstart',function(e){drawing=true;erase(e);},{passive:false});
+  canvas.addEventListener('touchmove',erase,{passive:false});
+  canvas.addEventListener('touchend',function(){drawing=false;});
+
+  // Flower blast: heart blows into real petals when you scroll past it
+  var blastLayer=document.getElementById('blast');
+  function flowerBlast(){
+    if(burstDone)return; burstDone=true;
+    var wrap=document.getElementById('heartWrap');
+    wrap.classList.add('burst');
+    var cx=window.innerWidth/2, cy=window.innerHeight/2;
+    for(var k=0;k<48;k++){
+      var s=document.createElement('span');s.className='blast-petal';
+      var sz=18+Math.random()*26;s.style.width=sz+'px';s.style.height=sz*0.8+'px';
+      s.style.left=cx+'px';s.style.top=cy+'px';
+      var ang=Math.random()*Math.PI*2, dist=140+Math.random()*320;
+      s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+      s.style.setProperty('--dy',(Math.sin(ang)*dist-120)+'px');
+      blastLayer.appendChild(s);
+      (function(el){setTimeout(function(){el.remove();},1800);})(s);
+    }
+    setTimeout(function(){wrap.classList.remove('burst');wrap.style.opacity='1';},1000);
+  }
+  var heartSection=document.getElementById('heartSection');
+  var io2=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting && e.boundingClientRect.top<0 && scratched){flowerBlast();}
+    });
+  },{threshold:0});
+  io2.observe(heartSection);
+  document.getElementById('venueSection').addEventListener('click',function(){if(scratched)flowerBlast();});
+
+  // RSVP
   var guests=2, attending=true;
   var nameInput=document.getElementById('guestName');
   var rsvpBtn=document.getElementById('rsvpBtn');
@@ -240,6 +392,8 @@ section p{font-size:19px;line-height:1.6;color:#5c3a48}
   document.getElementById('attendNo').addEventListener('click',function(){attending=false;this.classList.add('sel');document.getElementById('attendYes').classList.remove('sel');updateRsvp();});
   document.getElementById('guestPlus').addEventListener('click',function(){if(guests<10){guests++;document.getElementById('guestCount').textContent=guests;updateRsvp();}});
   document.getElementById('guestMinus').addEventListener('click',function(){if(guests>1){guests--;document.getElementById('guestCount').textContent=guests;updateRsvp();}});
+
+  // Copy address
   document.getElementById('copyBtn').addEventListener('click',function(){
     var addr='Bismillah House, Gulberg #3, Peshawar — https://maps.google.com/?q=33.984036,71.532865';
     var btn=this;
