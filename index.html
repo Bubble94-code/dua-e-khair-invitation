@@ -28,15 +28,16 @@ section p{font-size:19px;line-height:1.6;color:#e9e2d0}
 #cover{position:fixed;inset:0;z-index:50;overflow:hidden;transition:opacity 1s ease .8s,visibility 1s ease .8s}
 #cover.open{opacity:0;visibility:hidden;pointer-events:none}
 #cover .art{position:absolute;inset:0;background:url('assets/canva-template-b.jpg') center/cover no-repeat #0b3d22;filter:brightness(.55)}
-.door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,#0d4527,#072a17);border:1px solid var(--gold);transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
-.door.left{left:0}
-.door.right{right:0}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background-image:url('assets/canva-template-b.jpg');background-size:200% 100%;background-repeat:no-repeat;border:1px solid var(--gold);transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+.door.left{left:0;background-position:left center}
+.door.right{right:0;background-position:right center}
 .door::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,39,.7);pointer-events:none}
 #cover.open .door.left{transform:translateX(-103%)}
 #cover.open .door.right{transform:translateX(103%)}
 #beam{position:absolute;left:50%;top:0;bottom:0;width:0;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,240,180,.95),rgba(255,215,106,.5) 45%,transparent 75%);opacity:0;transition:opacity .5s ease,width 1.3s ease;pointer-events:none}
 #cover.open #beam{opacity:1;width:130%}
-.cover-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10vh;transition:opacity .5s}
+.cover-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10vh;transition:opacity .5s;background:linear-gradient(180deg,transparent 45%,rgba(7,42,23,.72))}
+.cover-text h1,.cover-text p{text-shadow:0 2px 10px rgba(0,0,0,.7)}
 #cover.open .cover-text{opacity:0}
 .cover-text p{color:#ffd9a0;letter-spacing:.35em;font-size:12px;text-transform:uppercase;margin-bottom:10px}
 .cover-text h1{color:#fff;font-family:'Playfair Display',serif;font-size:30px;font-weight:500}
@@ -56,24 +57,32 @@ body.opened .hero{animation:zoomin 2.2s ease}
 .teaser{font-family:'Great Vibes',cursive;font-size:38px;color:#f3e9c8;line-height:1.5}
 .scroll-hint{margin-top:26px;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold3);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-/* ---- the real Canva artwork, fitted to screen ---- */
-#surprise{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 18px}
-.art-card{position:relative;max-width:min(480px,94vw);margin:0 auto;border:3px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#072a17;z-index:2}
-.art-card img{display:block;width:100%;height:88vh;object-fit:contain;animation:kenburns 24s ease-in-out infinite alternate}
+/* ---- the real Canva artwork ---- */
+.art-card{position:relative;max-width:480px;margin:0 auto;border:3px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#072a17;animation:floatcard 6s ease-in-out infinite}
+@keyframes floatcard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.art-card img{display:block;width:100%;height:auto;animation:kenburns 24s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
 .art-card .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,243,176,.28) 48%,rgba(255,255,255,.45) 50%,rgba(255,243,176,.28) 52%,transparent 70%);background-size:250% 100%;animation:shine 6s ease-in-out infinite}
 @keyframes shine{0%{background-position:200% 0}60%,100%{background-position:-100% 0}}
-/* flowers that slide to the sides as you scroll */
-.side-flowers{position:absolute;top:50%;margin-top:-160px;width:90px;height:320px;z-index:1;pointer-events:none;will-change:transform;transition:transform .15s linear}
-.side-flowers.left{left:0}
-.side-flowers.right{right:0}
-.side-flowers .fl{position:absolute;animation:swayf 4s ease-in-out infinite}
-@keyframes swayf{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 /* ---- countdown ---- */
 #countdown{display:flex;justify-content:center;gap:12px;margin-top:20px}
 #countdown div{background:var(--cream2);border:1px solid var(--gold);border-radius:14px;padding:14px 10px;min-width:70px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #countdown b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--green)}
 #countdown span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+/* ---- scratch reveal: clean emerald cover, cream names beneath ---- */
+#heartWrap{position:relative;max-width:480px;margin:18px auto 0;border-radius:20px;overflow:hidden;background:var(--cream2);box-shadow:0 12px 34px rgba(0,0,0,.4);touch-action:none;aspect-ratio:4/3;border:2px solid var(--gold)}
+#heartNames{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;z-index:1}
+#heartNames .small{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+#heartNames h3{font-family:'Playfair Display',serif;font-size:34px;color:var(--green);line-height:1.2;margin-top:8px}
+#heartNames h3 em{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);font-size:1.1em}
+#heartNames p{font-size:17px;color:#5c4a33;margin-top:8px}
+#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;z-index:2}
+#heartWrap.burst{animation:heartburst .9s ease forwards}
+@keyframes heartburst{0%{transform:scale(1);opacity:1}60%{transform:scale(1.35);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.scratch-hint{margin-top:14px;font-size:15px;color:var(--gold3);letter-spacing:.08em}
+#blast{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+.blast-petal{position:absolute;animation:blastfly 1.6s ease-out forwards}
+@keyframes blastfly{0%{transform:translate(0,0) rotate(0deg) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(1.1);opacity:0}}
 /* ---- venue ---- */
 .venue-card{background:var(--cream2);border:2px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.35);text-align:left;position:relative}
 .venue-card .strip{height:10px;background:linear-gradient(90deg,var(--gold),var(--gold3),var(--gold))}
@@ -113,7 +122,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
 </head>
 <body>
 <div id="petals" aria-hidden="true"></div>
-
+<div id="blast" aria-hidden="true"></div>
 
 <!-- GATE -->
 <div id="cover" role="dialog" aria-label="Invitation gate">
@@ -150,8 +159,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
 
 <!-- SURPRISE: the real Canva artwork -->
 <section class="reveal" id="surprise">
-  <div class="side-flowers left" id="flowersLeft" aria-hidden="true"></div>
-  <div class="side-flowers right" id="flowersRight" aria-hidden="true"></div>
   <div class="art-card">
     <img src="assets/canva-template-b.jpg" alt="Dua-e-Khair invitation — Noor Fatima and Tayyab, Saturday 5 December 2026 at 1:00 PM, Bismillah House, Gulberg #3, Peshawar" loading="eager">
     <div class="shine"></div>
@@ -168,6 +175,21 @@ body.opened .hero{animation:zoomin 2.2s ease}
     <div><b id="cdM">–</b><span data-en="Mins" data-ur="منٹ">Mins</span></div>
     <div><b id="cdS">–</b><span data-en="Secs" data-ur="سیکنڈ">Secs</span></div>
   </div>
+</section>
+
+<section class="reveal" id="heartSection">
+  <h2 data-en="Scratch to reveal" data-ur="کھرچ کر دیکھیں">Scratch to reveal</h2>
+  <div class="gold-line"></div>
+  <p data-en="Someone special is waiting inside. Scratch with your finger to reveal the couple." data-ur="اندر کوئی خاص انتظار کر رہا ہے۔ جوڑے کے نام دیکھنے کے لیے انگلی سے کھرچیں۔">Someone special is waiting inside. Scratch with your finger to reveal the couple.</p>
+  <div id="heartWrap">
+    <div id="heartNames">
+      <div class="small">Dua-e-Khair of</div>
+      <h3>NOOR FATIMA<br><em>&amp;</em><br>TAYYAB</h3>
+      <p>5 December 2026 · Bismillah House, Peshawar</p>
+    </div>
+    <canvas id="scratch" width="480" height="360"></canvas>
+  </div>
+  <p class="scratch-hint" id="scratchHint">✦ Scratch here ✦</p>
 </section>
 
 <section id="venueSection">
@@ -191,6 +213,20 @@ body.opened .hero{animation:zoomin 2.2s ease}
   </div>
 </section>
 
+
+<footer class="dua-page">
+  <div class="inner">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h2>A Dua for the Couple — and for You</h2>
+    <div class="dua-arabic">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+    <p><i>"May Allah bless you both, bless upon you both, and bring you together in goodness."</i></p>
+    <p style="margin-top:16px">May Allah fill Noor Fatima and Tayyab's new journey with love that grows softer with time, with patience in every test, and with a home full of laughter, rizq and peace. May He bless every guest who reads this with the same — a heart at ease, a family held close, and prayers that are answered in the best of ways. Ameen.</p>
+    <p style="margin-top:16px">Thank you for being part of this day. Your presence is the gift, and your duas are the blessing.</p>
+    <div class="names-end">Noor Fatima &amp; Tayyab · 5 December 2026</div>
+    <p style="margin-top:10px;font-size:16px;color:#ffd9a0">With love, Muhammad Suhail and Family</p>
+  </div>
+</footer>
+
 <section class="reveal">
   <h2 data-en="Will you join us?" data-ur="کیا آپ شرکت کریں گے؟">Will you join us?</h2>
   <div class="gold-line"></div>
@@ -212,19 +248,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
     <p style="font-size:15px;margin-top:12px;color:#5c4a33" data-en="Your confirmation goes straight to the family on WhatsApp." data-ur="آپ کی تصدیق واٹس ایپ پر براہِ راست خاندان تک پہنچے گی۔">Your confirmation goes straight to the family on WhatsApp.</p>
   </div>
 </section>
-
-<footer class="dua-page">
-  <div class="inner">
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <h2>A Dua for the Couple — and for You</h2>
-    <div class="dua-arabic">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
-    <p><i>"May Allah bless you both, bless upon you both, and bring you together in goodness."</i></p>
-    <p style="margin-top:16px">May Allah fill Noor Fatima and Tayyab's new journey with love that grows softer with time, with patience in every test, and with a home full of laughter, rizq and peace. May He bless every guest who reads this with the same — a heart at ease, a family held close, and prayers that are answered in the best of ways. Ameen.</p>
-    <p style="margin-top:16px">Thank you for being part of this day. Your presence is the gift, and your duas are the blessing.</p>
-    <div class="names-end">Noor Fatima &amp; Tayyab · 5 December 2026</div>
-    <p style="margin-top:10px;font-size:16px;color:#ffd9a0">With love, Muhammad Suhail and Family</p>
-  </div>
-</footer>
 
 <script>
 (function(){
@@ -272,47 +295,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
     document.getElementById('cdS').textContent=Math.floor(d/1000)%60;
   }
   tick(); setInterval(tick,1000);
-  // Side flowers: build small white-and-gold jasmine sprigs beside the card,
-  // and slide them outward to the sides as the card scrolls through view.
-  function buildSideFlowers(id){
-    var box=document.getElementById(id);
-    for(var i=0;i<6;i++){
-      var s=document.createElementNS(NS,'svg');
-      var sz=26+Math.random()*22;
-      s.setAttribute('viewBox','0 0 40 40');s.setAttribute('width',sz);s.setAttribute('height',sz);
-      s.setAttribute('class','fl');
-      s.style.left=(Math.random()*40)+'px';
-      s.style.top=(i*52+Math.random()*14)+'px';
-      s.style.animationDelay=(i*0.4)+'s';
-      var g=document.createElementNS(NS,'g');
-      for(var k=0;k<5;k++){
-        var pt=document.createElementNS(NS,'path');
-        var a=k*72*Math.PI/180;
-        pt.setAttribute('d','M20 20 L'+(20+9*Math.cos(a))+' '+(20+9*Math.sin(a))+' A6 6 0 0 1 '+(20+9*Math.cos(a+1.1))+' '+(20+9*Math.sin(a+1.1))+' Z');
-        pt.setAttribute('fill',i%2?'#ffd76a':'#ffffff');
-        g.appendChild(pt);
-      }
-      var c=document.createElementNS(NS,'circle');
-      c.setAttribute('cx','20');c.setAttribute('cy','20');c.setAttribute('r','3');c.setAttribute('fill','#e8c85a');
-      g.appendChild(c);s.appendChild(g);box.appendChild(s);
-    }
-  }
-  buildSideFlowers('flowersLeft');
-  buildSideFlowers('flowersRight');
-  var surprise=document.getElementById('surprise');
-  var flL=document.getElementById('flowersLeft'), flR=document.getElementById('flowersRight');
-  function slideFlowers(){
-    var r=surprise.getBoundingClientRect();
-    var vh=window.innerHeight;
-    var t=Math.min(Math.max((vh-r.top)/vh,0),1.4);
-    var dx=Math.round(t*70);
-    flL.style.transform='translateX('+(-dx)+'px)';
-    flR.style.transform='translateX('+(dx)+'px)';
-    flL.style.opacity=String(Math.max(1-t*0.45,0.15));
-    flR.style.opacity=String(Math.max(1-t*0.45,0.15));
-  }
-  window.addEventListener('scroll',function(){requestAnimationFrame(slideFlowers);},{passive:true});
-  slideFlowers();
   var enBtn=document.getElementById('langEn'), urBtn=document.getElementById('langUr');
   function setLang(ur){
     document.querySelectorAll('[data-en]').forEach(function(el){
@@ -324,6 +306,77 @@ body.opened .hero{animation:zoomin 2.2s ease}
   }
   enBtn.addEventListener('click',function(){setLang(false);});
   urBtn.addEventListener('click',function(){setLang(true);});
+  // Scratch reveal: clean emerald cover with gold frame, no drawn flowers
+  var canvas=document.getElementById('scratch'), ctx=canvas.getContext('2d');
+  function paintCover(){
+    ctx.fillStyle='#0b3d22';ctx.fillRect(0,0,480,360);
+    ctx.strokeStyle='#c9a227';ctx.lineWidth=4;ctx.strokeRect(14,14,452,332);
+    ctx.strokeStyle='rgba(201,162,39,.6)';ctx.lineWidth=1.5;ctx.strokeRect(24,24,432,312);
+    ctx.fillStyle='#ffd76a';ctx.font='bold 26px Georgia';ctx.textAlign='center';
+    ctx.fillText('✦ Scratch to reveal ✦',240,180);
+    ctx.font='17px Georgia';ctx.fillStyle='#e8c85a';
+    ctx.fillText('Noor Fatima & Tayyab are waiting inside',240,212);
+  }
+  paintCover();
+  var scratched=false, burstDone=false;
+  function pos(e){
+    var r=canvas.getBoundingClientRect();
+    var t=e.touches?e.touches[0]:e;
+    return {x:(t.clientX-r.left)*(canvas.width/r.width), y:(t.clientY-r.top)*(canvas.height/r.height)};
+  }
+  var drawing=false;
+  function erase(e){
+    if(!drawing)return; e.preventDefault();
+    var p=pos(e); ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath();ctx.arc(p.x,p.y,34,0,Math.PI*2);ctx.fill();
+    checkCleared();
+  }
+  function checkCleared(){
+    var data=ctx.getImageData(0,0,canvas.width,canvas.height).data, clear=0;
+    for(var k=3;k<data.length;k+=400){if(data[k]===0)clear++;}
+    if(clear/(data.length/400)>0.45 && !scratched){
+      scratched=true; canvas.style.transition='opacity .8s';canvas.style.opacity='0';
+      document.getElementById('scratchHint').textContent='Noor Fatima & Tayyab — revealed with love';
+      setTimeout(function(){canvas.style.display='none';},900);
+    }
+  }
+  canvas.addEventListener('mousedown',function(){drawing=true;});
+  canvas.addEventListener('mousemove',erase);
+  window.addEventListener('mouseup',function(){drawing=false;});
+  canvas.addEventListener('touchstart',function(e){drawing=true;erase(e);},{passive:false});
+  canvas.addEventListener('touchmove',erase,{passive:false});
+  canvas.addEventListener('touchend',function(){drawing=false;});
+  var blastLayer=document.getElementById('blast');
+  function flowerBlast(){
+    if(burstDone)return; burstDone=true;
+    var wrap=document.getElementById('heartWrap');
+    wrap.classList.add('burst');
+    var cx=window.innerWidth/2, cy=window.innerHeight/2;
+    for(var k=0;k<48;k++){
+      var s=document.createElementNS(NS,'svg');
+      var sz=14+Math.random()*22;
+      s.setAttribute('viewBox','0 0 40 40');s.setAttribute('width',sz);s.setAttribute('height',sz);
+      s.setAttribute('class','blast-petal');
+      s.style.left=cx+'px';s.style.top=cy+'px';
+      var ang=Math.random()*Math.PI*2, dist=140+Math.random()*320;
+      s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+      s.style.setProperty('--dy',(Math.sin(ang)*dist-120)+'px');
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d','M20 4 C30 12 36 22 30 32 C24 38 14 36 10 28 C6 20 10 10 20 4 Z');
+      p.setAttribute('fill',colors[k%colors.length]);
+      s.appendChild(p);blastLayer.appendChild(s);
+      (function(el){setTimeout(function(){el.remove();},1800);})(s);
+    }
+    setTimeout(function(){wrap.classList.remove('burst');wrap.style.opacity='1';},1000);
+  }
+  var heartSection=document.getElementById('heartSection');
+  var io2=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting && e.boundingClientRect.top<0 && scratched){flowerBlast();}
+    });
+  },{threshold:0});
+  io2.observe(heartSection);
+  document.getElementById('venueSection').addEventListener('click',function(){if(scratched)flowerBlast();});
   var guests=2, attending=true;
   var nameInput=document.getElementById('guestName');
   var rsvpBtn=document.getElementById('rsvpBtn');
