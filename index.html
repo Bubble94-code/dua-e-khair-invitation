@@ -62,11 +62,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
 .art-card .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,243,176,.28) 48%,rgba(255,255,255,.45) 50%,rgba(255,243,176,.28) 52%,transparent 70%);background-size:250% 100%;animation:shine 8s ease-in-out infinite}
 @keyframes shine{0%{background-position:200% 0}60%,100%{background-position:-100% 0}}
-#surprise{background:url('assets/palace-bg.jpg') center/cover no-repeat #d8b8ae}
-#surprise p{color:#4a2e35}
-#lights,#lightsDua{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-.twinkle{position:absolute;border-radius:50%;background:radial-gradient(circle,#fffbe8,#ffd76a 55%,transparent 72%);box-shadow:0 0 12px 2px rgba(255,215,106,.55);animation:twinkle 2.6s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+
 /* ---- countdown ---- */
 #countdown{display:flex;justify-content:center;gap:12px;margin-top:20px}
 #countdown div{background:var(--cream2);border:1px solid var(--gold);border-radius:14px;padding:14px 10px;min-width:70px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -98,13 +94,13 @@ body.opened .hero{animation:zoomin 2.2s ease}
 .stepper b{font-family:'Playfair Display',serif;font-size:28px;min-width:40px;color:var(--emerald2)}
 #rsvpBtn{width:100%;font-size:17px;margin-top:18px}
 /* ---- dua page ---- */
-.dua-page{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 22px;background:url('assets/garden-bg.jpg') center/cover no-repeat #eef3ec;color:#3a2f2a;overflow:hidden}
+.dua-page{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 22px;background:#072a17;color:#f3e9c8;overflow:hidden}
 .dua-page .inner{position:relative;z-index:2;max-width:560px}
-.dua-page .bismillah{color:#8a6d1f;font-size:24px;line-height:2}
-.dua-page h2{font-family:'Playfair Display',serif;font-size:28px;color:#7a5c14;margin:14px 0}
-.dua-arabic{font-family:'Noto Nastaliq Urdu',serif;font-size:22px;line-height:2.4;color:#1d4a2f;margin:18px 0}
-.dua-page p{font-size:19px;line-height:1.75;color:#3a2f2a}
-.dua-page .names-end{font-family:'Great Vibes',cursive;font-size:30px;color:#8a6d1f;margin-top:22px}
+.dua-page .bismillah{color:var(--gold3);font-size:24px;line-height:2}
+.dua-page h2{font-family:'Playfair Display',serif;font-size:28px;color:#ffd9a0;margin:14px 0}
+.dua-arabic{font-family:'Noto Nastaliq Urdu',serif;font-size:22px;line-height:2.4;color:#fff;margin:18px 0}
+.dua-page p{font-size:19px;line-height:1.75;color:#f3e9c8}
+.dua-page .names-end{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold3);margin-top:22px}
 .urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}
 [dir="rtl"] .venue-card,[dir="rtl"] .rsvp-card label{text-align:right}
 </style>
@@ -144,7 +140,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
 
 <!-- SURPRISE: the real Canva artwork -->
 <section class="reveal" id="surprise">
-  <div id="lights" aria-hidden="true"></div>
   <div class="art-card">
     <img src="assets/canva-template-b.jpg" alt="Dua-e-Khair invitation — Noor Fatima and Tayyab, Saturday 5 December 2026 at 1:00 PM, Bismillah House, Gulberg #3, Peshawar" loading="eager">
     <div class="shine"></div>
@@ -187,7 +182,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
 
 
 <footer class="dua-page">
-  <div id="lightsDua" aria-hidden="true"></div>
   <div class="inner">
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <h2>A Dua for the Couple — and for You</h2>
@@ -196,7 +190,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
     <p style="margin-top:16px">May Allah fill Noor Fatima and Tayyab's new journey with love that grows softer with time, with patience in every test, and with a home full of laughter, rizq and peace. May He bless every guest who reads this with the same — a heart at ease, a family held close, and prayers that are answered in the best of ways. Ameen.</p>
     <p style="margin-top:16px">Thank you for being part of this day. Your presence is the gift, and your duas are the blessing.</p>
     <div class="names-end">Noor Fatima &amp; Tayyab · 5 December 2026</div>
-    <p style="margin-top:10px;font-size:16px;color:#8a6d1f">With love, Muhammad Suhail and Family</p>
+    <p style="margin-top:10px;font-size:16px;color:#ffd9a0">With love, Muhammad Suhail and Family</p>
   </div>
 </footer>
 
@@ -246,23 +240,6 @@ body.opened .hero{animation:zoomin 2.2s ease}
     c.setAttribute('cx','20');c.setAttribute('cy','20');c.setAttribute('r','3');c.setAttribute('fill','#e8c85a');
     g.appendChild(c);s.appendChild(g);layer.appendChild(s);
   }
-  function buildLights(id,topVh){
-    var box=document.getElementById(id);
-    if(!box)return;
-    for(var li=0;li<26;li++){
-      var dot=document.createElement('div');
-      dot.setAttribute('class','twinkle');
-      var dsz=4+Math.random()*7;
-      dot.style.width=dsz+'px';dot.style.height=dsz+'px';
-      dot.style.left=(Math.random()*96)+'vw';
-      dot.style.top=(Math.random()*topVh)+'vh';
-      dot.style.animationDuration=(1.8+Math.random()*2.4)+'s';
-      dot.style.animationDelay=(-Math.random()*3)+'s';
-      box.appendChild(dot);
-    }
-  }
-  buildLights('lights',32);
-  buildLights('lightsDua',30);
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:.12});
