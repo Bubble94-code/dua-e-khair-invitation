@@ -46,14 +46,14 @@ section p{font-size:19px;line-height:1.6;color:#e9e2d0}
 .lang button.active{background:var(--gold);color:#072a17}
 /* ---- hero teaser ---- */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 18px 8vh;background:url('assets/hero-cream-bg.jpg') center/cover no-repeat #f6efe0;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:12px;border:2px solid var(--gold);border-radius:22px;opacity:.55;pointer-events:none}
+.hero::before{display:none}
 body.opened .hero{animation:zoomin 2.2s ease}
 @keyframes zoomin{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero-inner{position:relative;z-index:2}
 .hero .bismillah{color:#8a6d1f}
 .bismillah{font-family:'Noto Nastaliq Urdu',serif;font-size:26px;color:var(--gold3);line-height:2}
 .teaser{font-family:'Great Vibes',cursive;font-size:38px;color:#1d4a2f;line-height:1.5}
-.scroll-hint{margin-top:26px;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#8a6d1f;animation:bob 2.6s ease-in-out infinite}
+.scroll-hint{margin-top:26px;font-size:15px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#6b5312;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 /* ---- the real Canva artwork ---- */
 .art-card{position:relative;max-width:480px;margin:0 auto;border:3px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#072a17;animation:floatcard 8s ease-in-out infinite}
@@ -134,7 +134,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
     <div style="color:#c9a227;font-size:15px;letter-spacing:.4em;margin:8px 0">✦ &nbsp; ❋ &nbsp; ✦</div>
     <p class="teaser" data-en="You are invited by Muhammad Suhail and Family to..." data-ur="محمد سہیل اور اہلِ خانہ کی جانب سے آپ کو دعوت ہے...">You are invited by Muhammad Suhail and Family to...</p>
     <div style="color:#c9a227;font-size:15px;letter-spacing:.4em;margin:14px 0">❋ &nbsp; ✦ &nbsp; ❋</div>
-    <p class="scroll-hint" data-en="Scroll for a surprise ↓" data-ur="سرپرائز کے لیے نیچے دیکھیں ↓">Scroll for a surprise ↓</p>
+    <p class="scroll-hint" data-en="SCROLL DOWN FOR DETAILS ↓" data-ur="تفصیلات کے لیے نیچے دیکھیں ↓">SCROLL DOWN FOR DETAILS ↓</p>
   </div>
 </header>
 
@@ -211,7 +211,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
       <b id="guestCount">2</b>
       <button type="button" id="guestPlus" aria-label="More guests">+</button>
     </div>
-    <a class="btn whatsapp" id="rsvpBtn" href="https://wa.me/923344888454?text=Assalamu%20alaikum!%20Joyfully%20attending%20Noor%20Fatima%20%26%20Tayyab%27s%20Dua-e-Khair%2C%202%20guests.">Confirm Attendance on WhatsApp</a>
+    <a class="btn whatsapp" id="rsvpBtn" href="https://wa.me/923459599990?text=Assalamu%20alaikum!%20Joyfully%20attending%20Noor%20Fatima%20%26%20Tayyab%27s%20Dua-e-Khair%2C%202%20guests.">Confirm Attendance on WhatsApp</a>
     <p style="font-size:15px;margin-top:12px;color:#5c4a33" data-en="Your confirmation goes straight to the family on WhatsApp." data-ur="آپ کی تصدیق واٹس ایپ پر براہِ راست خاندان تک پہنچے گی۔">Your confirmation goes straight to the family on WhatsApp.</p>
   </div>
 </section>
@@ -302,7 +302,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
   function updateRsvp(){
     var name=nameInput.value.trim();
     var msg='Assalamu alaikum! '+(name?name+' here. ':'')+(attending?'Joyfully attending':'Regretfully unable to attend')+" Noor Fatima & Tayyab's Dua-e-Khair, "+guests+' guest'+(guests>1?'s':'')+'.';
-    rsvpBtn.href='https://wa.me/923344888454?text='+encodeURIComponent(msg);
+    rsvpBtn.href='https://wa.me/923459599990?text='+encodeURIComponent(msg);
     rsvpBtn.textContent=attending?'Confirm Attendance on WhatsApp':'Send Decline on WhatsApp';
   }
   nameInput.addEventListener('input',updateRsvp);
