@@ -220,7 +220,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
       <b id="guestCount">2</b>
       <button type="button" id="guestPlus" aria-label="More guests">+</button>
     </div>
-    <a class="btn whatsapp" id="rsvpBtn" href="https://wa.me/923344888454?text=Assalamu%20alaikum!%20Joyfully%20attending%20Noor%20Fatima%20%26%20Tayyab%27s%20Dua-e-Khair%2C%202%20guests.">Confirm Attendance on WhatsApp</a>
+    <a class="btn whatsapp" id="rsvpBtn" href="https://wa.me/923459599990?text=Assalamu%20alaikum!%20Joyfully%20attending%20Noor%20Fatima%20%26%20Tayyab%27s%20Dua-e-Khair%2C%202%20guests.">Confirm Attendance on WhatsApp</a>
     <p style="font-size:15px;margin-top:12px;color:#5c4a33" data-en="Your confirmation goes straight to the family on WhatsApp." data-ur="آپ کی تصدیق واٹس ایپ پر براہِ راست خاندان تک پہنچے گی۔">Your confirmation goes straight to the family on WhatsApp.</p>
   </div>
 </section>
@@ -328,7 +328,7 @@ body.opened .hero{animation:zoomin 2.2s ease}
   function updateRsvp(){
     var name=nameInput.value.trim();
     var msg='Assalamu alaikum! '+(name?name+' here. ':'')+(attending?'Joyfully attending':'Regretfully unable to attend')+" Noor Fatima & Tayyab's Dua-e-Khair, "+guests+' guest'+(guests>1?'s':'')+'.';
-    rsvpBtn.href='https://wa.me/923344888454?text='+encodeURIComponent(msg);
+    rsvpBtn.href='https://wa.me/923459599990?text='+encodeURIComponent(msg);
     rsvpBtn.textContent=attending?'Confirm Attendance on WhatsApp':'Send Decline on WhatsApp';
   }
   nameInput.addEventListener('input',updateRsvp);
