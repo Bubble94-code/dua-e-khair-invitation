@@ -35,7 +35,7 @@ section p{font-size:19px;line-height:1.6;color:#e9e2d0}
 .gate-card img{width:100%;height:100%;object-fit:cover;display:block}
 #cover.open .gate-card{transform:translate(-50%,0)}
 /* front pocket: bottom strip of the same envelope image, layered over the card */
-.gate-pocket{position:absolute;inset:0;z-index:3;background:url('assets/envelope-front.jpg') center/cover no-repeat;clip-path:inset(58% 0 0 0);animation:gatebreath 9s ease-in-out infinite;pointer-events:none}
+.gate-pocket{position:absolute;inset:0;z-index:3;background:url('assets/envelope-front.jpg') center/cover no-repeat;clip-path:inset(64% 0 0 0);animation:gatebreath 9s ease-in-out infinite;pointer-events:none}
 /* envelope stays completely still once opened — only the card moves */
 #cover.open .gate-img img,#cover.open .gate-pocket{animation-play-state:paused}
 .gate-glow{position:absolute;left:50.2%;top:51.5%;width:220px;height:220px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,240,180,.55),rgba(255,215,106,.18) 55%,transparent 72%);border-radius:50%;opacity:.55;animation:glowpulse 2.4s ease-in-out infinite;pointer-events:none;transition:opacity .6s ease;z-index:4}
@@ -45,6 +45,8 @@ section p{font-size:19px;line-height:1.6;color:#e9e2d0}
 #cover.open #openBtn{opacity:0;pointer-events:none}
 @keyframes ringpulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.55)}50%{box-shadow:0 0 0 16px rgba(201,162,39,0)}}
 #openBtn:focus-visible{outline:3px solid #c9a227;outline-offset:4px}
+.gate-hint{position:absolute;left:50%;bottom:max(22px,3.5vh);transform:translateX(-50%);z-index:5;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#8a6d1f;animation:bob 2.6s ease-in-out infinite;pointer-events:none;transition:opacity .4s ease;white-space:nowrap}
+#cover.open .gate-hint{opacity:0}
 #envPetals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .env-petal{position:absolute;animation:envfall 2.2s ease-in forwards}
 @keyframes envfall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(420deg);opacity:.9}}
@@ -124,6 +126,7 @@ body.opened .hero{animation:zoomin 2.2s ease 2.4s both}
   <div class="gate-glow"></div>
   <div id="envPetals" aria-hidden="true"></div>
   <button id="openBtn" type="button" aria-label="Tap to open the invitation">Tap to open</button>
+  <div class="gate-hint">Tap to open</div>
 </div>
 </div>
 </div>
